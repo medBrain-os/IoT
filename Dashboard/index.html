@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MedBrain ICU Monitor</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <strong>Bed 01</strong>
+    <span>MedBrain OS</span>
+    <span id="link" class="link">Connecting</span>
+    <time id="clock"></time>
+  </header>
+  <main>
+    <section class="wave">
+      <div class="bar"><b>ECG</b><span id="ecgState">Waiting for signal</span><span>6 s sweep, auto scale</span></div>
+      <canvas id="ecg"></canvas>
+    </section>
+    <aside id="vitals"></aside>
+  </main>
+  <footer>Student prototype, not a medical device. Not for diagnosis.</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/ecg.js"></script>
+  <script src="js/vitals.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

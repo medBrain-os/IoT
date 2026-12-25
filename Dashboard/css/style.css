@@ -1,0 +1,28 @@
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; background: #000; color: #cfd6da; font-family: Barlow, Arial, sans-serif; }
+header { display: flex; gap: 20px; align-items: baseline; padding: 8px 16px; background: #11171a; }
+header strong { font: 600 1.6rem "Barlow Condensed", sans-serif; color: #fff; }
+.link { margin-left: auto; color: #ffb020; }
+.link.ok { color: #3ee66a; }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr minmax(260px, 30%); }
+.wave { display: flex; flex-direction: column; min-width: 0; min-height: 300px; }
+.bar { display: flex; gap: 16px; padding: 8px 16px; color: #7d8a90; }
+.bar b { color: #3ee66a; }
+canvas { display: block; width: 100%; }
+.wave canvas { flex: 1; min-height: 0; }
+aside { display: flex; flex-direction: column; border-left: 1px solid #233036; overflow: auto; }
+.vital { flex: 1; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 8px 16px; border-bottom: 1px solid #233036; color: var(--c); }
+.vital h2 { font-size: 1.05rem; font-weight: 500; }
+.vital small { display: block; color: #7d8a90; }
+.value { grid-row: span 3; grid-column: 2; grid-row-start: 1; font: 600 clamp(2.8rem, 6vw, 5rem)/1 "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums; }
+.vital canvas { width: 130px; height: 28px; opacity: .7; }
+.vital.alert { background: #3a2600; }
+.stale .value { opacity: .35; }
+footer { padding: 4px 16px; font-size: .8rem; color: #7d8a90; }
+@media (max-width: 760px) {
+  html, body { height: auto; }
+  main { grid-template-columns: 1fr; }
+  .wave { height: 320px; }
+  aside { border-left: 0; }
+}
