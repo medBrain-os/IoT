@@ -3,13 +3,20 @@ const Ecg = (() => {
   const canvas = document.getElementById("ecg"), ctx = canvas.getContext("2d");
   const SIZE = 1500, GAP = 40;
   const trace = new Array(SIZE).fill(null);
+  // Display-only high-pass (about 0.5 Hz) to remove baseline wander
+  const ALPHA = 2 * Math.PI * 0.5 / 250;
+  let base = null;
   let queue = [], pos = 0, last = performance.now();
 
   function push(samples) {
-    queue.push(...samples);
+    for (const v of samples) {
+      if (base === null) base = v;
+      base += ALPHA * (v - base);
+      queue.push(v - base);
+    }
     if (queue.length > 750) queue = queue.slice(-500);   // do not fall behind
   }
-  function clear() { queue = []; trace.fill(null); }
+  function clear() { base = null; queue = []; trace.fill(null); }
 
   function draw(now) {
     let n = Math.min(queue.length, Math.floor((now - last) / 4));
